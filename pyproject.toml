@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "mnemo-ai"
+version = "0.1.0"
+description = "The missing infrastructure layer for Claude: persistent memory, multi-agent orchestration, and safety-first audit."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Mnemo Contributors" }
+]
+keywords = [
+    "claude", "anthropic", "llm", "memory", "agents",
+    "orchestration", "ai", "constitutional-ai"
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+requires-python = ">=3.10"
+
+dependencies = [
+    "anthropic>=0.40.0",
+]
+
+[project.optional-dependencies]
+supabase = [
+    "supabase>=2.0.0",
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.23",
+    "black>=24.0",
+    "ruff>=0.4",
+    "mypy>=1.9",
+]
+
+[project.urls]
+Homepage      = "https://github.com/mnemo-ai/mnemo"
+Documentation = "https://mnemo-ai.github.io/mnemo"
+Repository    = "https://github.com/mnemo-ai/mnemo"
+Issues        = "https://github.com/mnemo-ai/mnemo/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["mnemo*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.black]
+line-length = 88
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+select = ["E", "F", "I", "UP"]
